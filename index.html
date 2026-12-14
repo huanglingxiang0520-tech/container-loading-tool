@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>外贸装柜计算工作台</title>
+<style>
+:root{--navy:#14243a;--blue:#2563eb;--bg:#f3f6fb;--line:#dfe6ef;--muted:#64748b;--green:#0f9d72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Microsoft YaHei",sans-serif;color:#172338}
+header{background:linear-gradient(120deg,#14243a,#244a75);color:white;padding:24px max(20px,calc((100% - 1220px)/2))}
+header h1{margin:0 0 7px;font-size:25px}header p{margin:0;color:#cbd8e8;font-size:13px}
+main{max-width:1220px;margin:22px auto;padding:0 16px 40px}.layout{display:grid;grid-template-columns:340px 1fr;gap:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 18px #1b35500a}
+h2{font-size:17px;margin:0 0 15px}.section{margin:18px 0 10px;font-weight:700;font-size:13px;color:#334155;border-bottom:1px solid #edf1f6;padding-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:11px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+input,select{width:100%;padding:10px;border:1px solid #cfd8e5;border-radius:8px;font-size:14px;background:white;color:#172338}
+input:focus,select:focus{outline:2px solid #bfdbfe;border-color:#60a5fa}
+button{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#eaf0f8;color:#1e3a5f}button.green{background:var(--green)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hint{font-size:11px;color:#718096;line-height:1.55}
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.metric{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:13px}.metric small{color:var(--muted);font-size:11px}.metric strong{display:block;font-size:22px;margin-top:5px;color:#17365d}
+.tabs{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}.tab{background:#edf2f8;color:#34465e}.tab.active{background:#1e4f91;color:white}
+.view{display:none}.view.active{display:block}.canvaswrap{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:8px;min-height:300px}
+canvas{width:100%;height:340px;display:block}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px;border-bottom:1px solid #e8edf4;text-align:left;white-space:nowrap}th{color:#53657d;background:#f8fafc}
+.status{padding:10px 12px;border-radius:9px;background:#eff6ff;color:#1e40af;font-size:12px;margin:12px 0}
+footer{text-align:center;color:#8491a3;font-size:11px;padding:20px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,1fr)}header{padding:20px}.canvaswrap{min-height:250px}canvas{height:280px}}
+@media print{body{background:white}.layout{display:block}.layout>section:first-child,.tabs,.actions,footer{display:none!important}.panel{box-shadow:none;border:0}.view{display:block!important}.canvaswrap{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>外贸装柜计算工作台</h1><p>Container Loading Calculator · 托盘装柜 / 双层堆码 / 散货装柜 / 柜型比较 / 2D & 3D 示意</p></header>
+<main><div class="layout">
+<section class="panel">
+<h2>装柜参数</h2>
+<div class="section">单位与货物信息</div>
+<div class="grid2">
+<div class="field"><label>尺寸单位</label><select id="unit"><option value="cm">厘米（cm）</option><option value="inch">英寸（inch）</option></select></div>
+<div class="field"><label>装柜方式</label><select id="mode"><option value="pallet">托盘装柜</option><option value="loose">散货装柜</option></select></div>
+</div>
+<div class="grid2">
+<div class="field"><label>外箱长度</label><input id="cl" type="number" value="62" min=".1" step=".1"></div>
+<div class="field"><label>外箱宽度</label><input id="cw" type="number" value="55" min=".1" step=".1"></div>
+<div class="field"><label>外箱高度</label><input id="ch" type="number" value="39" min=".1" step=".1"></div>
+<div class="field"><label>总箱数</label><input id="qty" type="number" value="141" min="1" step="1"></div>
+<div class="field"><label>单箱毛重（kg）</label><input id="weight" type="number" value="8" min="0" step=".1"></div>
+</div>
+<div id="palletFields">
+<div class="section">托盘参数</div>
+<div class="grid2">
+<div class="field"><label>托盘长度</label><input id="pl" type="number" value="120" min="1" step=".1"></div>
+<div class="field"><label>托盘宽度</label><input id="pw" type="number" value="100" min="1" step=".1"></div>
+<div class="field"><label>托盘高度</label><input id="ph" type="number" value="15" min="0" step=".1"></div>
+<div class="field"><label>托盘最大总高度</label><input id="maxh" type="number" value="180" min="1" step=".1"></div>
+<div class="field"><label>最多堆码层数</label><input id="maxlayers" type="number" value="4" min="1" step="1"></div>
+<div class="field"><label>托盘双层堆码</label><select id="double"><option value="no">不允许</option><option value="yes">允许（估算）</option></select></div>
+</div></div>
+<div class="section">柜型与限制</div>
+<div class="grid2">
+<div class="field"><label>柜型</label><select id="container"><option>20GP</option><option>40GP</option><option>40HQ</option><option>45HQ</option></select></div>
+<div class="field"><label>最大载重（kg）</label><input id="payload" type="number" value="28000" min="1"></div>
+</div>
+<div class="actions"><button id="calc">重新计算</button><button class="secondary" id="reset">恢复示例</button></div>
+<p class="hint">柜体尺寸为常见参考值，实际以船公司/箱东提供的设备参数为准。排布采用规则网格和六种箱体朝向估算，不等同于工业级全局最优3D装箱算法。还需现场核对门高、承压、绑扎及装卸条件。</p>
+</section>
+<section>
+<div class="panel">
+<h2>计算结果</h2>
+<div class="results">
+<div class="metric"><small>每托盘箱数</small><strong id="perPallet">—</strong></div>
+<div class="metric"><small>所需托盘数</small><strong id="palletCount">—</strong></div>
+<div class="metric"><small>估算可装箱数</small><strong id="loaded">—</strong></div>
+<div class="metric"><small>货物总毛重</small><strong id="totalWeight">—</strong></div>
+</div>
+<div id="summary" class="status">修改左侧参数后点击“重新计算”。</div>
+<div class="tabs"><button class="tab active" data-tab="top">2D 顶视图</button><button class="tab" data-tab="iso">3D 示意图</button><button class="tab" data-tab="compare">柜型对比</button></div>
+<div class="view active" id="view-top"><div class="canvaswrap"><canvas id="topCanvas" width="900" height="420"></canvas></div></div>
+<div class="view" id="view-iso"><div class="canvaswrap"><canvas id="isoCanvas" width="900" height="420"></canvas></div></div>
+<div class="view" id="view-compare"><div class="tablewrap"><table><thead><tr><th>柜型</th><th>参考内尺寸（cm）</th><th>托盘位估算</th><th>散货箱数估算</th><th>参考载重</th></tr></thead><tbody id="compareBody"></tbody></table></div></div>
+<div class="actions"><button class="green" id="csv">导出 CSV</button><button class="secondary" id="json">导出 JSON</button><button class="secondary" id="print">打印 / 保存 PDF</button></div>
+</div>
+<div class="panel" style="margin-top:16px"><h2>使用提示</h2><p class="hint">输入外箱、箱数、重量和托盘参数，选择柜型后计算。可查看2D顶视和3D轴测示意，比较不同柜型，并导出本次结果。计算均在当前浏览器本地完成，不会自动上传业务数据。导出PDF可使用浏览器打印窗口中的“另存为PDF”。</p></div>
+</section></div></main>
+<footer>外贸装柜计算工作台 · 浏览器本地计算 · 结果仅供装柜规划参考</footer>
+<script>
+const $=id=>document.getElementById(id);
+const specs={
+'20GP':{L:589.8,W:235.2,H:239.3,payload:28000},
+'40GP':{L:1203.2,W:235.2,H:239.3,payload:26500},
+'40HQ':{L:1203.2,W:235.2,H:269.8,payload:26500},
+'45HQ':{L:1355.6,W:235.2,H:269.8,payload:26500}
+};
+let latest={};
+function cm(v){return Number(v)*($('unit').value==='inch'?2.54:1)}
+function dims(){return {l:cm($('cl').value),w:cm($('cw').value),h:cm($('ch').value)}}
+function fit2d(a,b,L,W){return Math.max(Math.floor(L/a)*Math.floor(W/b),Math.floor(L/b)*Math.floor(W/a))}
+function fit3d(L,W,H,d){let best=0,orientation=null;for(const o of [[d.l,d.w,d.h],[d.l,d.h,d.w],[d.w,d.l,d.h],[d.w,d.h,d.l],[d.h,d.l,d.w],[d.h,d.w,d.l]]){const n=Math.floor(L/o[0])*Math.floor(W/o[1])*Math.floor(H/o[2]);if(n>best){best=n;orientation=o}}return {count:best,orientation}}
+function palletPlan(d){const pl=cm($('pl').value),pw=cm($('pw').value),ph=cm($('ph').value),maxh=cm($('maxh').value);let best={per:0,layers:0,orientation:null};for(const o of [[d.l,d.w,d.h],[d.w,d.l,d.h],[d.l,d.h,d.w],[d.h,d.l,d.w],[d.w,d.h,d.l],[d.h,d.w,d.l]]){const per=fit2d(o[0],o[1],pl,pw),layers=Math.min(Math.floor(+$('maxlayers').value),Math.floor((maxh-ph)/o[2]));if(per*layers>best.per*best.layers)best={per,layers,orientation:o}}return {...best,pallets:Math.ceil((+$('qty').value)/Math.max(1,best.per*best.layers)),height:ph+best.layers*(best.orientation?best.orientation[2]:0)}}
+function compute(){const d=dims(),qty=Math.max(0,Math.floor(+$('qty').value)),wt=Math.max(0,+$('weight').value),s=specs[$('container').value],mode=$('mode').value;if(!d.l||!d.w||!d.h||!qty||[d.l,d.w,d.h].some(v=>v<=0)){ $('summary').textContent='请检查尺寸和箱数，所有尺寸必须大于0。';return}
+let pp=mode==='pallet'?palletPlan(d):{per:0,layers:0,pallets:0,height:0},palletCount=pp.pallets||0,totalW=qty*wt,loaded=0,note='';
+if(mode==='pallet'){const palletSlots=fit2d(cm($('pl').value),cm($('pw').value),s.L,s.W),stack=$('double').value==='yes'?2:1,stackHeight=pp.height*stack,tiers=stackHeight>0?Math.floor(s.H/stackHeight):0,palletCapacity=palletSlots*tiers*stack,weightCap=wt>0?Math.floor(Math.min(s.payload,+$('payload').value)/wt):qty;loaded=Math.min(qty,palletCapacity*pp.per*pp.layers,weightCap);note=`托盘底面规则网格约 ${palletSlots} 个/层；${stack===2?'每组按两托盘叠放并校验柜内高度':'按单层托盘'}估算。`}
+else{const loose=fit3d(s.L,s.W,s.H,d).count,weightCap=Math.floor(Math.min(s.payload,+$('payload').value)/Math.max(wt,.001));loaded=Math.min(qty,loose,weightCap);note='散货采用单一箱体朝向的规则网格估算，未进行混合朝向拼缝优化。'}
+$('perPallet').textContent=mode==='pallet'?pp.per*pp.layers:'—';$('palletCount').textContent=mode==='pallet'?palletCount:'—';$('loaded').textContent=loaded.toLocaleString();$('totalWeight').textContent=totalW.toLocaleString(undefined,{maximumFractionDigits:1})+' kg';
+$('summary').textContent=`${$('container').value} · ${mode==='pallet'?'托盘装柜':'散货装柜'} · 估算可装 ${loaded} / ${qty} 箱。${note}最终装柜须复核尺寸、承重与操作条件。`;
+latest={time:new Date().toISOString(),unit:$('unit').value,mode,cartonCm:d,quantity:qty,cartonWeightKg:wt,pallet:mode==='pallet'?{lengthCm:cm($('pl').value),widthCm:cm($('pw').value),heightCm:cm($('ph').value),boxesPerPallet:pp.per*pp.layers,palletCount}:null,container:$('container').value,estimatedLoaded:loaded,totalCargoWeightKg:totalW,notes:note};
+drawTop(s,mode);drawIso(s,mode);compare(d,qty,wt)}
+function drawTop(s,mode){const c=$('topCanvas'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const scale=Math.min(760/s.L,300/s.W),ox=65,oy=60,L=s.L*scale,W=s.W*scale;x.fillStyle='#e8eef6';x.fillRect(ox,oy,L,W);x.strokeStyle='#355477';x.lineWidth=3;x.strokeRect(ox,oy,L,W);const a=mode==='pallet'?cm($('pl').value):dims().l,b=mode==='pallet'?cm($('pw').value):dims().w,nx=Math.max(1,Math.floor(s.L/a)),ny=Math.max(1,Math.floor(s.W/b)),shown=Math.min(nx*ny,100);for(let i=0;i<shown;i++){const xx=i%nx,yy=Math.floor(i/nx);x.fillStyle=mode==='pallet'?'#93c5fd':'#a7d8c4';x.fillRect(ox+xx*a*scale+1,oy+yy*b*scale+1,a*scale-2,b*scale-2);x.strokeStyle='#47749c';x.lineWidth=1;x.strokeRect(ox+xx*a*scale+1,oy+yy*b*scale+1,a*scale-2,b*scale-2)}x.fillStyle='#26364b';x.font='16px Arial';x.fillText(`${$('container').value} 顶视规则网格示意（最多显示100个单元）`,65,30);x.font='12px Arial';x.fillText(`柜内参考：${s.L} × ${s.W} cm`,65,oy+W+25)}
+function drawIso(s,mode){const c=$('isoCanvas'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const ox=255,oy=300,scale=.45,L=s.L*scale*.48,W=s.W*scale*.48,H=s.H*scale*.48;function poly(p,fill){x.beginPath();p.forEach((v,i)=>i?x.lineTo(v[0],v[1]):x.moveTo(v[0],v[1]));x.closePath();x.fillStyle=fill;x.fill();x.strokeStyle='#42617f';x.lineWidth=2;x.stroke()}const A=[ox,oy],B=[ox+L,oy-L*.28],C=[ox+L+W*.55,oy+W*.3],D=[ox+W*.55,oy+W*.58],A2=[A[0],A[1]-H],B2=[B[0],B[1]-H],C2=[C[0],C[1]-H],D2=[D[0],D[1]-H];poly([A,B,C,D],'#dce8f5');poly([A,B,B2,A2],'#a8bfd8');poly([B,C,C2,B2],'#7898ba');poly([A2,B2,C2,D2],'#eef4fb');for(let r=0;r<4;r++){const yy=oy-r*H/4;poly([[ox+12,yy-8],[ox+L-8,yy-L*.28-8],[ox+L-8,yy-L*.28],[ox+12,yy]],r%2?'#77b6a1':'#8bc8b2')}x.fillStyle='#26364b';x.font='16px Arial';x.fillText(`${$('container').value} 3D 轴测示意（非精确装箱模型）`,55,35);x.font='12px Arial';x.fillText('用于展示柜体与货物空间关系；不是逐箱坐标级三维求解。',55,390)}
+function compare(d,qty,wt){const body=$('compareBody');body.innerHTML='';for(const [name,s] of Object.entries(specs)){const slots=fit2d(cm($('pl').value),cm($('pw').value),s.L,s.W),loose=fit3d(s.L,s.W,s.H,d).count,weightLimited=Math.floor(s.payload/Math.max(wt,.001)),tr=document.createElement('tr');tr.innerHTML=`<td><b>${name}</b></td><td>${s.L} × ${s.W} × ${s.H}</td><td>${slots}</td><td>${Math.min(qty,loose,weightLimited)}</td><td>${s.payload.toLocaleString()} kg</td>`;body.appendChild(tr)}}
+function download(name,data,type){const blob=new Blob([data],{type}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('calc').onclick=compute;$('unit').onchange=compute;$('container').onchange=compute;$('mode').onchange=()=>{$('palletFields').style.display=$('mode').value==='pallet'?'block':'none';compute()};$('reset').onclick=()=>location.reload();
+$('csv').onclick=()=>{const rows=[['字段','数值'],['时间',latest.time],['单位',latest.unit],['模式',latest.mode],['外箱长cm',latest.cartonCm.l],['外箱宽cm',latest.cartonCm.w],['外箱高cm',latest.cartonCm.h],['总箱数',latest.quantity],['单箱毛重kg',latest.cartonWeightKg],['柜型',latest.container],['估算可装箱数',latest.estimatedLoaded],['货物总毛重kg',latest.totalCargoWeightKg],['备注',latest.notes]];download('装柜计算结果.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8')};
+$('json').onclick=()=>download('装柜计算结果.json',JSON.stringify(latest,null,2),'application/json');$('print').onclick=()=>window.print();
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));b.classList.add('active');$('view-'+b.dataset.tab).classList.add('active')});
+compute();
+</script>
+</body></html>
