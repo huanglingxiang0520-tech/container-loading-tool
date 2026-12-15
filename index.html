@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>外贸装柜计算工作台 V2.2.0</title>
+<title>外贸装柜计算工作台 V2.2.1</title>
 <style>
 :root{--navy:#14243a;--blue:#2563eb;--bg:#f3f6fb;--line:#dce4ef;--muted:#64748b;--green:#07845f;--red:#b42318;--amber:#a15c00}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#172338;font-family:Arial,"Microsoft YaHei",sans-serif}
@@ -40,10 +40,22 @@ footer{text-align:center;color:#8491a3;font-size:11px;padding:18px}
 #optThree{touch-action:none}.opt-swatch{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px}
 .opt-viewtabs button[aria-pressed=true]{background:var(--navy);color:white}.opt-views canvas{height:auto;max-width:100%;object-fit:contain}
 @media print{.opt-viewtabs,#optToolbar{display:none!important}}
+/* Rose theme keeps cargo colors independent of the controls. */
+:root{--navy:#722047;--blue:#a82865;--bg:#fff5fa;--line:#eed6e3;--muted:#725669;--green:#07845f;--red:#b42318;--amber:#a15c00}
+body{color:#3a2333;background:radial-gradient(ellipse at top right,#fce5f1 0,#fff5fa 44%,#fff9fc 100%)}
+header{background:linear-gradient(118deg,#76254d 0%,#a62f68 60%,#bd4c80 100%);box-shadow:0 5px 18px #77254829}
+header p{color:#ffe8f4}.panel{border-color:#efd7e5;box-shadow:0 5px 18px #8c37570d}
+.sub{color:#663851;border-color:#f6e7ef}.field input,.field select{border-color:#ddbdcf;color:#3a2333}
+.field input:focus,.field select:focus,button:focus-visible{outline:2px solid #9b225c;outline-offset:2px;border-color:#c4759b}
+button.secondary,.tab{background:#f9e9f2;color:#722047}button.secondary:hover,.tab:hover{background:#f4d9e8}
+.tab.active,.workmode button[aria-pressed=true],.opt-viewtabs button[aria-pressed=true]{background:#892759;color:#fff}
+.product,.metric,.canvasbox{background:#fff8fc}.product{border-color:#f1dce9}.metric strong,.cap-results td strong{color:#76254d}
+.notice{background:#faeaf3;color:#73244e}.cap-intro,.legend{color:#704e63}
+th{background:#fff1f8;color:#694455}th,td{border-color:#f1e0e9}footer{color:#806075}
 </style>
 </head>
 <body>
-<header><h1>外贸装柜计算工作台 <span style="font-size:14px;opacity:.8">V2.2.0</span></h1><p>多产品混装 · 托盘与散货 · 箱体方向优化 · 2D 排布 · 可旋转 3D 装柜示意 · 结果导出</p></header>
+<header><h1>外贸装柜计算工作台 <span style="font-size:14px;opacity:.8">V2.2.1</span></h1><p>多产品混装 · 托盘与散货 · 箱体方向优化 · 2D 排布 · 可旋转 3D 装柜示意 · 结果导出</p></header>
 <main>
 <div class="workmode" role="group" aria-label="选择计算模式"><button type="button" class="secondary" id="openMixed" aria-pressed="true">已知箱数 · 混装方案</button><button type="button" class="secondary" id="openCapacity" aria-pressed="false">未知箱数 · 单品容量估算</button><button type="button" class="secondary" id="openOpt" aria-pressed="false">同柜混装优化</button></div>
 <section id="capacityView" hidden>
@@ -152,13 +164,13 @@ footer{text-align:center;color:#8491a3;font-size:11px;padding:18px}
 <div class="view" id="v-compare"><div class="tablewrap"><table><thead><tr><th>柜型</th><th>参考内尺寸 cm</th><th>参考载重 kg</th><th>估算装入</th><th>未装入</th></tr></thead><tbody id="compareBody"></tbody></table></div><p class="muted">按当前货物和装载方式分别试算，各柜型采用自身参考参数，不套用上方自定义尺寸或载重。</p></div>
 <div class="actions"><button class="green" id="exportCsv">导出 CSV</button><button class="secondary" id="exportJson">导出 JSON</button><button class="secondary" id="print">打印 / 保存 PDF</button></div>
 </div>
-<div class="panel"><h2>计算方法与使用边界</h2><p class="muted">V2.2.0 使用多产品逐箱启发式装箱：对每个箱体尝试允许的方向，优先填充现有空位，再拆分剩余空间继续排布；以柜内长、宽、高及最大货重为硬约束。托盘模式按产品分别生成整托，再进行托盘排布。算法是快速启发式，不保证全局最优；未考虑货物重心、地板点载荷、纸箱抗压、绑扎、装卸顺序、冷柜机组/门端结构等现场因素。示意图只绘制算法排入的箱体，不应替代装柜工程复核。</p></div>
+<div class="panel"><h2>计算方法与使用边界</h2><p class="muted">V2.2.1 使用多产品逐箱启发式装箱：对每个箱体尝试允许的方向，优先填充现有空位，再拆分剩余空间继续排布；以柜内长、宽、高及最大货重为硬约束。托盘模式按产品分别生成整托，再进行托盘排布。算法是快速启发式，不保证全局最优；未考虑货物重心、地板点载荷、纸箱抗压、绑扎、装卸顺序、冷柜机组/门端结构等现场因素。示意图只绘制算法排入的箱体，不应替代装柜工程复核。</p></div>
 </section></div></main>
-<footer>外贸装柜计算工作台 V2.2.0 · 所有计算在本地浏览器执行 · 不会自动上传输入数据</footer>
+<footer>外贸装柜计算工作台 V2.2.1 · 所有计算在本地浏览器执行 · 不会自动上传输入数据</footer>
 <script>
 const $=id=>document.getElementById(id);
 const specs={'20GP':{L:589.8,W:235.2,H:239.3,D:228.0,payload:28000},'40GP':{L:1203.2,W:235.2,H:239.3,D:228.0,payload:26500},'40HQ':{L:1203.2,W:235.2,H:269.8,D:258.5,payload:26500},'45HQ':{L:1355.6,W:235.2,H:269.8,D:258.5,payload:26500}};
-const palette=['#75aee8','#f2a65a','#75c4a2','#bd91df','#e77f91','#9aa8b7','#e2c65f','#70c9cf'];
+const palette=['#db77a7','#f2a65a','#75c4a2','#bd91df','#e77f91','#9aa8b7','#e2c65f','#70c9cf'];
 let productSequence=0,products=[],placed=[],lastResult=null,rotationX=-.42,rotationY=.62,zoom=1,drag=null;
 const num=(id,def=0)=>{const v=Number($(id).value);return Number.isFinite(v)?v:def};
 const cm=v=>v*($('unit').value==='inch'?2.54:1);
@@ -240,13 +252,13 @@ function runCalc(containerName=$('container').value,draw=true,useCustom=true){
  for(const p of placements)loadedById.set(p.productId,(loadedById.get(p.productId)||0)+(p.boxes??1));
  const loaded=placements.reduce((s,p)=>s+(p.boxes??1),0), usedWeight=placements.reduce((s,p)=>s+p.weight,0);
  const vol=placements.reduce((s,b)=>s+b.dx*b.dy*b.dz,0),doorIssues=singlesTooTall?1:0;
- const result={timestamp:new Date().toISOString(),version:'2.2.0',unit:$('unit').value,mode,container:containerName,insideCm:{length:L,width:W,height:H,doorHeight:D},maxPayloadKg:cap,plannedBoxes:plan,loadedBoxes:loaded,remainingBoxes:plan-loaded,cargoWeightKg:usedWeight,spaceUtilizationPercent:vol/(L*W*H)*100,doorHeightWarnings:doorIssues,products:items.map(p=>({name:p.name,dimensionsCm:[cm(p.l),cm(p.w),cm(p.h)],quantity:p.qty,loaded:loadedById.get(p.id)||0,unloaded:p.qty-(loadedById.get(p.id)||0),unitWeightKg:p.weight})),placements};
+ const result={timestamp:new Date().toISOString(),version:'2.2.1',unit:$('unit').value,mode,container:containerName,insideCm:{length:L,width:W,height:H,doorHeight:D},maxPayloadKg:cap,plannedBoxes:plan,loadedBoxes:loaded,remainingBoxes:plan-loaded,cargoWeightKg:usedWeight,spaceUtilizationPercent:vol/(L*W*H)*100,doorHeightWarnings:doorIssues,products:items.map(p=>({name:p.name,dimensionsCm:[cm(p.l),cm(p.w),cm(p.h)],quantity:p.qty,loaded:loadedById.get(p.id)||0,unloaded:p.qty-(loadedById.get(p.id)||0),unitWeightKg:p.weight})),placements};
  if(draw){placed=placements;lastResult=result;renderResult(result,items,L,W,H)}return result;
 }
 function renderResult(r,items,L,W,H){$('mPlan').textContent=fmt(r.plannedBoxes);$('mLoaded').textContent=fmt(r.loadedBoxes);$('mRemain').textContent=fmt(r.remainingBoxes);$('mWeight').textContent=fmt(r.cargoWeightKg)+' kg';$('mUtil').textContent=fmt(r.spaceUtilizationPercent)+'%';let msg=`${r.container} · ${r.mode==='loose'?'散货混装':'托盘装柜'} · 已排入 ${r.loadedBoxes}/${r.plannedBoxes} 箱，未装入 ${r.remainingBoxes} 箱。算法按规则空间分割逐件排布，结果不是全局最优保证。`;$('status').className='notice'+(r.remainingBoxes?' warn':'');$('status').textContent=msg+(r.doorHeightWarnings?` 有产品在允许的朝向下超过柜门高度，已排除。`:'');drawTop(L,W);drawSide(L,H);draw3D(L,W,H);renderLegend(items);renderStats(r);renderCompare()}
 function canvasSetup(id){const c=$(id),ctx=c.getContext('2d');const w=c.width,h=c.height;ctx.clearRect(0,0,w,h);return {c,ctx,w,h}}
-function drawTop(L,W,boxes=placed,id='topCanvas'){const {ctx:x,w,h}=canvasSetup(id),m=55,s=Math.min((w-2*m)/L,(h-2*m)/W),ox=(w-L*s)/2,oy=(h-W*s)/2;x.fillStyle='#eaf0f7';x.fillRect(ox,oy,L*s,W*s);x.strokeStyle='#334e6d';x.lineWidth=3;x.strokeRect(ox,oy,L*s,W*s);boxes.forEach(b=>{x.fillStyle=b.color;x.globalAlpha=.78;x.fillRect(ox+b.x*s,oy+b.y*s,b.dx*s,b.dy*s);x.globalAlpha=1;x.strokeStyle='#34516f';x.lineWidth=.8;x.strokeRect(ox+b.x*s,oy+b.y*s,b.dx*s,b.dy*s)});x.fillStyle='#26364b';x.font='17px Arial';x.fillText('集装箱 2D 顶视排布 · 每个矩形对应算法排入的箱体/托盘',30,30);x.font='12px Arial';x.fillText(`${fmt(L)} × ${fmt(W)} cm`,ox,oy+W*s+22)}
-function drawSide(L,H,boxes=placed,id='sideCanvas'){const {ctx:x,w,h}=canvasSetup(id),m=55,s=Math.min((w-2*m)/L,(h-2*m)/H),ox=(w-L*s)/2,oy=(h-H*s)/2;x.fillStyle='#eaf0f7';x.fillRect(ox,oy,L*s,H*s);x.strokeStyle='#334e6d';x.lineWidth=3;x.strokeRect(ox,oy,L*s,H*s);boxes.forEach(b=>{x.fillStyle=b.color;x.globalAlpha=.8;x.fillRect(ox+b.x*s,oy+(H-b.z-b.dz)*s,b.dx*s,b.dz*s);x.globalAlpha=1;x.strokeStyle='#34516f';x.lineWidth=.8;x.strokeRect(ox+b.x*s,oy+(H-b.z-b.dz)*s,b.dx*s,b.dz*s)});x.fillStyle='#26364b';x.font='17px Arial';x.fillText('集装箱 2D 侧视排布（沿长度方向投影）',30,30)}
+function drawTop(L,W,boxes=placed,id='topCanvas'){const {ctx:x,w,h}=canvasSetup(id),m=55,s=Math.min((w-2*m)/L,(h-2*m)/W),ox=(w-L*s)/2,oy=(h-W*s)/2;x.fillStyle='#f8eaf2';x.fillRect(ox,oy,L*s,W*s);x.strokeStyle='#82516e';x.lineWidth=3;x.strokeRect(ox,oy,L*s,W*s);boxes.forEach(b=>{x.fillStyle=b.color;x.globalAlpha=.78;x.fillRect(ox+b.x*s,oy+b.y*s,b.dx*s,b.dy*s);x.globalAlpha=1;x.strokeStyle='#845b74';x.lineWidth=.8;x.strokeRect(ox+b.x*s,oy+b.y*s,b.dx*s,b.dy*s)});x.fillStyle='#58354b';x.font='17px Arial';x.fillText('集装箱 2D 顶视排布 · 每个矩形对应算法排入的箱体/托盘',30,30);x.font='12px Arial';x.fillText(`${fmt(L)} × ${fmt(W)} cm`,ox,oy+W*s+22)}
+function drawSide(L,H,boxes=placed,id='sideCanvas'){const {ctx:x,w,h}=canvasSetup(id),m=55,s=Math.min((w-2*m)/L,(h-2*m)/H),ox=(w-L*s)/2,oy=(h-H*s)/2;x.fillStyle='#f8eaf2';x.fillRect(ox,oy,L*s,H*s);x.strokeStyle='#82516e';x.lineWidth=3;x.strokeRect(ox,oy,L*s,H*s);boxes.forEach(b=>{x.fillStyle=b.color;x.globalAlpha=.8;x.fillRect(ox+b.x*s,oy+(H-b.z-b.dz)*s,b.dx*s,b.dz*s);x.globalAlpha=1;x.strokeStyle='#845b74';x.lineWidth=.8;x.strokeRect(ox+b.x*s,oy+(H-b.z-b.dz)*s,b.dx*s,b.dz*s)});x.fillStyle='#58354b';x.font='17px Arial';x.fillText('集装箱 2D 侧视排布（沿长度方向投影）',30,30)}
 function renderLegend(items){$('legend').innerHTML=items.map(p=>`<span><i class="dot" style="background:${p.color}"></i>${esc(p.name)}</span>`).join('')}
 function renderStats(r){$('productStats').innerHTML=r.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.quantity}</td><td>${p.loaded}</td><td>${p.unloaded}</td><td>${fmt(p.unitWeightKg)} kg</td><td>${fmt(p.loaded*p.unitWeightKg)} kg</td></tr>`).join('')}
 function renderCompare(){
@@ -258,17 +270,116 @@ function renderCompare(){
   body.appendChild(tr);
  }
 }
-function draw3D(L,W,H,boxes=placed,id='threeCanvas'){const {ctx:x,w,h}=canvasSetup(id);const cx=w/2,cy=h*.53,scale=Math.min(650/L,300/W,360/H)*zoom;const cosY=Math.cos(rotationY),sinY=Math.sin(rotationY),cosX=Math.cos(rotationX),sinX=Math.sin(rotationX);function proj(X,Y,Z){const xx=X-L/2,yy=Y-W/2,zz=Z-H/2;const rx=xx*cosY-yy*sinY,ry=xx*sinY+yy*cosY;const rz=ry*cosX-zz*sinX;return [cx+rx*scale,cy+rz*scale]}function face(points,color){x.beginPath();points.forEach((p,i)=>{const q=proj(...p);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();x.fillStyle=color;x.fill();x.strokeStyle='#344e69';x.lineWidth=.7;x.stroke()}
-const A=[0,0,0],B=[L,0,0],C=[L,W,0],D=[0,W,0],A1=[0,0,H],B1=[L,0,H],C1=[L,W,H],D1=[0,W,H];face([A,D,C,B],'#e5edf6');face([A,B,B1,A1],'#c8d8e9');face([B,C,C1,B1],'#9eb8d2');face([A1,B1,C1,D1],'#f4f7fb');
-const sorted=[...boxes].sort((a,b)=>(a.x+a.y+a.z)-(b.x+b.y+b.z));sorted.forEach(b=>{const x0=b.x,y0=b.y,z0=b.z,x1=x0+b.dx,y1=y0+b.dy,z1=z0+b.dz;face([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],b.color);face([[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],shade(b.color,-18));face([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],shade(b.color,-35))});x.fillStyle='#26364b';x.font='16px Arial';x.fillText('3D 装柜空间示意 · 拖动旋转 / 滚轮缩放',25,28);x.font='12px Arial';x.fillText(`已绘制 ${boxes.length} 个排布单元`,25,h-18)}
+
+const roseFrames=new WeakMap();
+const cuboidFaces=[
+ {v:[0,2,3,1],axis:2,sign:-1,shade:-24},
+ {v:[4,5,7,6],axis:2,sign:1,shade:17},
+ {v:[0,1,5,4],axis:1,sign:-1,shade:-6},
+ {v:[2,6,7,3],axis:1,sign:1,shade:-15},
+ {v:[0,4,6,2],axis:0,sign:-1,shade:-13},
+ {v:[1,3,7,5],axis:0,sign:1,shade:-23}
+];
+const cuboidEdges=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
+function makeRoseCamera(L,W,H,w,h,yaw,rawPitch,magnify){
+ const pitch=Math.max(-1.46,Math.min(1.46,rawPitch));
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const sw=Math.abs(cy)*L+Math.abs(sy)*W,sh=Math.abs(sp*sy)*L+Math.abs(sp*cy)*W+Math.abs(cp)*H;
+ const scale=Math.min((w-108)/Math.max(1,sw),(h-126)/Math.max(1,sh))*magnify;
+ return {
+   dir:[cp*sy,cp*cy,sp],
+   project(X,Y,Z){
+    const a=X-L/2,b=Y-W/2,c=Z-H/2,along=a*sy+b*cy;
+    return [w*.5+(a*cy-b*sy)*scale,h*.51+(sp*along-cp*c)*scale,cp*along+sp*c];
+   }
+ };
+}
+function roseVertices(camera,b){
+ return Array.from({length:8},(_,i)=>camera.project(b.x+((i&1)?b.dx:0),b.y+((i&2)?b.dy:0),b.z+((i&4)?b.dz:0)));
+}
+function roseTint(hex,delta){
+ const n=Number.parseInt(String(hex).replace('#',''),16);
+ const one=shift=>Math.max(0,Math.min(255,((n>>shift)&255)+delta));
+ return [one(16),one(8),one(0)];
+}
+// Orthographic projection gives linear depth across each face. A per-pixel depth
+// buffer prevents occluded faces/edges from showing through at any rotation.
+function paintRoseSolid(w,h,pixels,depth,camera,boxes){
+ pixels.fill(0); depth.fill(-Infinity);
+ const faces=[];
+ function face(A,B,C,D,tone){
+  const ux=B[0]-A[0],uy=B[1]-A[1],vx=D[0]-A[0],vy=D[1]-A[1];
+  const det=ux*vy-uy*vx;
+  if(Math.abs(det)<1e-8)return;
+  const x0=Math.max(0,Math.floor(Math.min(A[0],B[0],C[0],D[0]))),x1=Math.min(w-1,Math.ceil(Math.max(A[0],B[0],C[0],D[0])));
+  const y0=Math.max(0,Math.floor(Math.min(A[1],B[1],C[1],D[1]))),y1=Math.min(h-1,Math.ceil(Math.max(A[1],B[1],C[1],D[1])));
+  if(x1<x0||y1<y0)return;
+  const du=vy/det,dv=-uy/det,duy=-vx/det,dvy=ux/det,zu=B[2]-A[2],zv=D[2]-A[2];
+  const [r,g,b]=tone;
+  for(let y=y0;y<=y1;y++){
+   const rx=x0+.5-A[0],ry=y+.5-A[1];
+   let u=du*rx+duy*ry,v=dv*rx+dvy*ry,px=y*w+x0;
+   for(let x=x0;x<=x1;x++,px++,u+=du,v+=dv){
+    if(u< -1e-8||u>1.00000001||v< -1e-8||v>1.00000001)continue;
+    const z=A[2]+u*zu+v*zv;
+    if(z<=depth[px])continue;
+    depth[px]=z;const k=px*4;pixels[k]=r;pixels[k+1]=g;pixels[k+2]=b;pixels[k+3]=255;
+   }
+  }
+ }
+ for(const box of boxes){
+  const pts=roseVertices(camera,box);
+  for(const f of cuboidFaces){
+   if(f.sign*camera.dir[f.axis]<=1e-7)continue;
+   const q=f.v.map(i=>pts[i]),tone=roseTint(box.color,f.shade);
+   face(q[0],q[1],q[2],q[3],tone);
+   faces.push([q,tone]);
+  }
+ }
+ // Darken existing covered pixels on visible face edges; do not paint gaps.
+ const edgeMask=new Uint8Array(w*h);
+ for(const [q] of faces)for(let i=0;i<4;i++){
+  const a=q[i],b=q[(i+1)%4],dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];
+  const steps=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))));
+  if(steps>3600)continue;
+  for(let j=0;j<=steps;j++){
+   const t=j/steps,xx=a[0]+dx*t,yy=a[1]+dy*t;
+   const x=Math.floor(xx),y=Math.floor(yy);if(x<0||x>=w||y<0||y>=h)continue;
+   const p=y*w+x,k=p*4;if(!pixels[k+3]||edgeMask[p])continue;
+   const tol=0.25+Math.abs(dz)/steps*.85;
+   if(Math.abs((a[2]+dz*t)-depth[p])>tol)continue;
+   edgeMask[p]=1;pixels[k]=Math.round(pixels[k]*.79);pixels[k+1]=Math.round(pixels[k+1]*.76);pixels[k+2]=Math.round(pixels[k+2]*.79);
+  }
+ }
+}
+function draw3D(L,W,H,boxes=placed,id='threeCanvas'){
+ const {c,ctx,w,h}=canvasSetup(id),camera=makeRoseCamera(L,W,H,w,h,rotationY,-rotationX,zoom);
+ let f=roseFrames.get(c);
+ if(!f||f.w!==w||f.h!==h){f={w,h,image:ctx.createImageData(w,h),depth:new Float32Array(w*h)};roseFrames.set(c,f)}
+ paintRoseSolid(w,h,f.image.data,f.depth,camera,boxes);
+ ctx.putImageData(f.image,0,0);
+ const q=roseVertices(camera,{x:0,y:0,z:0,dx:L,dy:W,dz:H});
+ ctx.save();ctx.globalCompositeOperation='destination-over';
+ ctx.lineWidth=1.25;ctx.strokeStyle='#c395ae';ctx.setLineDash([5,4]);ctx.beginPath();
+ for(const [i,j] of cuboidEdges){ctx.moveTo(q[i][0],q[i][1]);ctx.lineTo(q[j][0],q[j][1])}
+ ctx.stroke();ctx.setLineDash([]);
+ if(camera.dir[2]>0){
+  ctx.beginPath();for(const [n,i] of [0,1,3,2].entries()){if(n===0)ctx.moveTo(q[i][0],q[i][1]);else ctx.lineTo(q[i][0],q[i][1]);}
+  ctx.closePath();ctx.fillStyle='#f7e7f1';ctx.fill();
+ }
+ ctx.restore();
+ ctx.fillStyle='#63374f';ctx.font='17px Arial';ctx.fillText('3D 装柜排布 · 拖动旋转 / 滚轮缩放',25,30);
+ ctx.font='13px Arial';ctx.fillText('已绘制 '+boxes.length+' 个排布单元',25,h-18);
+}
+
 function shade(hex,amt){let c=hex.replace('#','');let n=parseInt(c,16);let r=Math.max(0,Math.min(255,(n>>16)+amt)),g=Math.max(0,Math.min(255,((n>>8)&255)+amt)),b=Math.max(0,Math.min(255,(n&255)+amt));return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('')}
 function rerender3d(){if(lastResult)draw3D(lastResult.insideCm.length,lastResult.insideCm.width,lastResult.insideCm.height)}
-$('threeCanvas').addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};$('threeCanvas').setPointerCapture(e.pointerId)});$('threeCanvas').addEventListener('pointermove',e=>{if(!drag)return;rotationY+=(e.clientX-drag.x)*.009;rotationX+=(e.clientY-drag.y)*.009;drag={x:e.clientX,y:e.clientY};rerender3d()});$('threeCanvas').addEventListener('pointerup',()=>drag=null);$('threeCanvas').addEventListener('pointercancel',()=>drag=null);$('threeCanvas').addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.35,Math.min(2.5,zoom*(e.deltaY<0?1.1:.9)));rerender3d()},{passive:false});
+$('threeCanvas').addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};$('threeCanvas').setPointerCapture(e.pointerId)});$('threeCanvas').addEventListener('pointermove',e=>{if(!drag)return;rotationY+=(e.clientX-drag.x)*.009;rotationX=Math.max(-1.46,Math.min(1.46,rotationX+(e.clientY-drag.y)*.009));drag={x:e.clientX,y:e.clientY};rerender3d()});$('threeCanvas').addEventListener('pointerup',()=>drag=null);$('threeCanvas').addEventListener('pointercancel',()=>drag=null);$('threeCanvas').addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.35,Math.min(2.5,zoom*(e.deltaY<0?1.1:.9)));rerender3d()},{passive:false});
 $('resetView').onclick=()=>{rotationX=-.42;rotationY=.62;zoom=1;rerender3d()};$('zoomIn').onclick=()=>{zoom=Math.min(2.5,zoom*1.15);rerender3d()};$('zoomOut').onclick=()=>{zoom=Math.max(.35,zoom/1.15);rerender3d()};
 function csvCell(v){const raw=String(v??'');const safe=typeof v==='string'&&/^[\s]*[=+@-]/.test(raw)?"'"+raw:raw;return '"'+safe.replaceAll('"','""')+'"'}
 function download(name,data,type){const blob=new Blob([data],{type}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
-$('exportJson').onclick=()=>{if(!lastResult)return alert('请先计算装柜方案');download('装柜方案_V2.2.0.json',JSON.stringify(lastResult,null,2),'application/json')};
-$('exportCsv').onclick=()=>{if(!lastResult)return alert('请先计算装柜方案');const rows=[['产品','外箱尺寸cm','计划箱数','已装箱数','未装箱数','单箱毛重kg'],...lastResult.products.map(p=>[p.name,p.dimensionsCm.join('×'),p.quantity,p.loaded,p.unloaded,p.unitWeightKg]),[],['柜型',lastResult.container],['装载方式',lastResult.mode],['总计划箱数',lastResult.plannedBoxes],['成功装载箱数',lastResult.loadedBoxes],['装载总重量kg（含空托）',lastResult.cargoWeightKg],['空间利用率%',lastResult.spaceUtilizationPercent]];download('装柜方案_V2.2.0.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv;charset=utf-8')};
+$('exportJson').onclick=()=>{if(!lastResult)return alert('请先计算装柜方案');download('装柜方案_V2.2.1.json',JSON.stringify(lastResult,null,2),'application/json')};
+$('exportCsv').onclick=()=>{if(!lastResult)return alert('请先计算装柜方案');const rows=[['产品','外箱尺寸cm','计划箱数','已装箱数','未装箱数','单箱毛重kg'],...lastResult.products.map(p=>[p.name,p.dimensionsCm.join('×'),p.quantity,p.loaded,p.unloaded,p.unitWeightKg]),[],['柜型',lastResult.container],['装载方式',lastResult.mode],['总计划箱数',lastResult.plannedBoxes],['成功装载箱数',lastResult.loadedBoxes],['装载总重量kg（含空托）',lastResult.cargoWeightKg],['空间利用率%',lastResult.spaceUtilizationPercent]];download('装柜方案_V2.2.1.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv;charset=utf-8')};
 $('print').onclick=()=>window.print();
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));b.classList.add('active');$('v-'+b.dataset.view).classList.add('active');if(b.dataset.view==='three')rerender3d()});
 $('addProduct').onclick=()=>{addProduct();$('products').querySelector('.product:last-child [data-k=name]')?.focus()};$('calculate').onclick=()=>{try{$('palletPanel').style.display=$('mode').value==='pallet'?'block':'none';runCalc()}catch(e){lastResult=null;placed=[];for(const id of ['mPlan','mLoaded','mRemain','mWeight','mUtil'])$(id).textContent='—';for(const id of ['productStats','compareBody','legend'])$(id).textContent='';for(const id of ['topCanvas','sideCanvas','threeCanvas'])canvasSetup(id);$('status').className='notice bad';$('status').textContent=e.message}};
@@ -507,7 +618,7 @@ function rerenderOpt(){
 for(const v of ['Top','Side','Three'])$('optTab'+v).onclick=()=>showOptView(v);
 const optCanvas=$('optThree');
 optCanvas.addEventListener('pointerdown',e=>{optDrag={x:e.clientX,y:e.clientY,id:e.pointerId};optCanvas.setPointerCapture(e.pointerId)});
-optCanvas.addEventListener('pointermove',e=>{if(!optDrag||e.pointerId!==optDrag.id)return;rotationY+=(e.clientX-optDrag.x)*.009;rotationX+=(e.clientY-optDrag.y)*.009;optDrag={x:e.clientX,y:e.clientY,id:e.pointerId};rerenderOpt()});
+optCanvas.addEventListener('pointermove',e=>{if(!optDrag||e.pointerId!==optDrag.id)return;rotationY+=(e.clientX-optDrag.x)*.009;rotationX=Math.max(-1.46,Math.min(1.46,rotationX+(e.clientY-optDrag.y)*.009));optDrag={x:e.clientX,y:e.clientY,id:e.pointerId};rerenderOpt()});
 for(const k of ['pointerup','pointercancel','lostpointercapture'])optCanvas.addEventListener(k,()=>{optDrag=null});
 optCanvas.addEventListener('wheel',e=>{e.preventDefault();optZoom(e.deltaY<0?1.1:.9)},{passive:false});
 function optZoom(factor){zoom=Math.max(.35,Math.min(2.5,zoom*factor));rerenderOpt()}
