@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>外贸装柜计算工作台 V2.2.1</title>
+<title>外贸装柜计算工作台 V2.2.2</title>
 <style>
 :root{--navy:#14243a;--blue:#2563eb;--bg:#f3f6fb;--line:#dce4ef;--muted:#64748b;--green:#07845f;--red:#b42318;--amber:#a15c00}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#172338;font-family:Arial,"Microsoft YaHei",sans-serif}
@@ -55,7 +55,7 @@ th{background:#fff1f8;color:#694455}th,td{border-color:#f1e0e9}footer{color:#806
 </style>
 </head>
 <body>
-<header><h1>外贸装柜计算工作台 <span style="font-size:14px;opacity:.8">V2.2.1</span></h1><p>多产品混装 · 托盘与散货 · 箱体方向优化 · 2D 排布 · 可旋转 3D 装柜示意 · 结果导出</p></header>
+<header><h1>外贸装柜计算工作台 <span style="font-size:14px;opacity:.8">V2.2.2</span></h1><p>多产品混装 · 托盘与散货 · 箱体方向优化 · 2D 排布 · 可旋转 3D 装柜示意 · 结果导出</p></header>
 <main>
 <div class="workmode" role="group" aria-label="选择计算模式"><button type="button" class="secondary" id="openMixed" aria-pressed="true">已知箱数 · 混装方案</button><button type="button" class="secondary" id="openCapacity" aria-pressed="false">未知箱数 · 单品容量估算</button><button type="button" class="secondary" id="openOpt" aria-pressed="false">同柜混装优化</button></div>
 <section id="capacityView" hidden>
@@ -164,9 +164,9 @@ th{background:#fff1f8;color:#694455}th,td{border-color:#f1e0e9}footer{color:#806
 <div class="view" id="v-compare"><div class="tablewrap"><table><thead><tr><th>柜型</th><th>参考内尺寸 cm</th><th>参考载重 kg</th><th>估算装入</th><th>未装入</th></tr></thead><tbody id="compareBody"></tbody></table></div><p class="muted">按当前货物和装载方式分别试算，各柜型采用自身参考参数，不套用上方自定义尺寸或载重。</p></div>
 <div class="actions"><button class="green" id="exportCsv">导出 CSV</button><button class="secondary" id="exportJson">导出 JSON</button><button class="secondary" id="print">打印 / 保存 PDF</button></div>
 </div>
-<div class="panel"><h2>计算方法与使用边界</h2><p class="muted">V2.2.1 使用多产品逐箱启发式装箱：对每个箱体尝试允许的方向，优先填充现有空位，再拆分剩余空间继续排布；以柜内长、宽、高及最大货重为硬约束。托盘模式按产品分别生成整托，再进行托盘排布。算法是快速启发式，不保证全局最优；未考虑货物重心、地板点载荷、纸箱抗压、绑扎、装卸顺序、冷柜机组/门端结构等现场因素。示意图只绘制算法排入的箱体，不应替代装柜工程复核。</p></div>
+<div class="panel"><h2>计算方法与使用边界</h2><p class="muted">V2.2.2 使用多产品逐箱启发式装箱：对每个箱体尝试允许的方向，优先填充现有空位，再拆分剩余空间继续排布；以柜内长、宽、高及最大货重为硬约束。托盘模式按产品分别生成整托，再进行托盘排布。算法是快速启发式，不保证全局最优；未考虑货物重心、地板点载荷、纸箱抗压、绑扎、装卸顺序、冷柜机组/门端结构等现场因素。示意图只绘制算法排入的箱体，不应替代装柜工程复核。</p></div>
 </section></div></main>
-<footer>外贸装柜计算工作台 V2.2.1 · 所有计算在本地浏览器执行 · 不会自动上传输入数据</footer>
+<footer>外贸装柜计算工作台 V2.2.2 · 所有计算在本地浏览器执行 · 不会自动上传输入数据</footer>
 <script>
 const $=id=>document.getElementById(id);
 const specs={'20GP':{L:589.8,W:235.2,H:239.3,D:228.0,payload:28000},'40GP':{L:1203.2,W:235.2,H:239.3,D:228.0,payload:26500},'40HQ':{L:1203.2,W:235.2,H:269.8,D:258.5,payload:26500},'45HQ':{L:1355.6,W:235.2,H:269.8,D:258.5,payload:26500}};
@@ -252,7 +252,7 @@ function runCalc(containerName=$('container').value,draw=true,useCustom=true){
  for(const p of placements)loadedById.set(p.productId,(loadedById.get(p.productId)||0)+(p.boxes??1));
  const loaded=placements.reduce((s,p)=>s+(p.boxes??1),0), usedWeight=placements.reduce((s,p)=>s+p.weight,0);
  const vol=placements.reduce((s,b)=>s+b.dx*b.dy*b.dz,0),doorIssues=singlesTooTall?1:0;
- const result={timestamp:new Date().toISOString(),version:'2.2.1',unit:$('unit').value,mode,container:containerName,insideCm:{length:L,width:W,height:H,doorHeight:D},maxPayloadKg:cap,plannedBoxes:plan,loadedBoxes:loaded,remainingBoxes:plan-loaded,cargoWeightKg:usedWeight,spaceUtilizationPercent:vol/(L*W*H)*100,doorHeightWarnings:doorIssues,products:items.map(p=>({name:p.name,dimensionsCm:[cm(p.l),cm(p.w),cm(p.h)],quantity:p.qty,loaded:loadedById.get(p.id)||0,unloaded:p.qty-(loadedById.get(p.id)||0),unitWeightKg:p.weight})),placements};
+ const result={timestamp:new Date().toISOString(),version:'2.2.2',unit:$('unit').value,mode,container:containerName,insideCm:{length:L,width:W,height:H,doorHeight:D},maxPayloadKg:cap,plannedBoxes:plan,loadedBoxes:loaded,remainingBoxes:plan-loaded,cargoWeightKg:usedWeight,spaceUtilizationPercent:vol/(L*W*H)*100,doorHeightWarnings:doorIssues,products:items.map(p=>({name:p.name,dimensionsCm:[cm(p.l),cm(p.w),cm(p.h)],quantity:p.qty,loaded:loadedById.get(p.id)||0,unloaded:p.qty-(loadedById.get(p.id)||0),unitWeightKg:p.weight})),placements};
  if(draw){placed=placements;lastResult=result;renderResult(result,items,L,W,H)}return result;
 }
 function renderResult(r,items,L,W,H){$('mPlan').textContent=fmt(r.plannedBoxes);$('mLoaded').textContent=fmt(r.loadedBoxes);$('mRemain').textContent=fmt(r.remainingBoxes);$('mWeight').textContent=fmt(r.cargoWeightKg)+' kg';$('mUtil').textContent=fmt(r.spaceUtilizationPercent)+'%';let msg=`${r.container} · ${r.mode==='loose'?'散货混装':'托盘装柜'} · 已排入 ${r.loadedBoxes}/${r.plannedBoxes} 箱，未装入 ${r.remainingBoxes} 箱。算法按规则空间分割逐件排布，结果不是全局最优保证。`;$('status').className='notice'+(r.remainingBoxes?' warn':'');$('status').textContent=msg+(r.doorHeightWarnings?` 有产品在允许的朝向下超过柜门高度，已排除。`:'');drawTop(L,W);drawSide(L,H);draw3D(L,W,H);renderLegend(items);renderStats(r);renderCompare()}
@@ -378,8 +378,8 @@ $('threeCanvas').addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.client
 $('resetView').onclick=()=>{rotationX=-.42;rotationY=.62;zoom=1;rerender3d()};$('zoomIn').onclick=()=>{zoom=Math.min(2.5,zoom*1.15);rerender3d()};$('zoomOut').onclick=()=>{zoom=Math.max(.35,zoom/1.15);rerender3d()};
 function csvCell(v){const raw=String(v??'');const safe=typeof v==='string'&&/^[\s]*[=+@-]/.test(raw)?"'"+raw:raw;return '"'+safe.replaceAll('"','""')+'"'}
 function download(name,data,type){const blob=new Blob([data],{type}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
-$('exportJson').onclick=()=>{if(!lastResult)return alert('请先计算装柜方案');download('装柜方案_V2.2.1.json',JSON.stringify(lastResult,null,2),'application/json')};
-$('exportCsv').onclick=()=>{if(!lastResult)return alert('请先计算装柜方案');const rows=[['产品','外箱尺寸cm','计划箱数','已装箱数','未装箱数','单箱毛重kg'],...lastResult.products.map(p=>[p.name,p.dimensionsCm.join('×'),p.quantity,p.loaded,p.unloaded,p.unitWeightKg]),[],['柜型',lastResult.container],['装载方式',lastResult.mode],['总计划箱数',lastResult.plannedBoxes],['成功装载箱数',lastResult.loadedBoxes],['装载总重量kg（含空托）',lastResult.cargoWeightKg],['空间利用率%',lastResult.spaceUtilizationPercent]];download('装柜方案_V2.2.1.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv;charset=utf-8')};
+$('exportJson').onclick=()=>{if(!lastResult)return alert('请先计算装柜方案');download('装柜方案_V2.2.2.json',JSON.stringify(lastResult,null,2),'application/json')};
+$('exportCsv').onclick=()=>{if(!lastResult)return alert('请先计算装柜方案');const rows=[['产品','外箱尺寸cm','计划箱数','已装箱数','未装箱数','单箱毛重kg'],...lastResult.products.map(p=>[p.name,p.dimensionsCm.join('×'),p.quantity,p.loaded,p.unloaded,p.unitWeightKg]),[],['柜型',lastResult.container],['装载方式',lastResult.mode],['总计划箱数',lastResult.plannedBoxes],['成功装载箱数',lastResult.loadedBoxes],['装载总重量kg（含空托）',lastResult.cargoWeightKg],['空间利用率%',lastResult.spaceUtilizationPercent]];download('装柜方案_V2.2.2.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv;charset=utf-8')};
 $('print').onclick=()=>window.print();
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));b.classList.add('active');$('v-'+b.dataset.view).classList.add('active');if(b.dataset.view==='three')rerender3d()});
 $('addProduct').onclick=()=>{addProduct();$('products').querySelector('.product:last-child [data-k=name]')?.focus()};$('calculate').onclick=()=>{try{$('palletPanel').style.display=$('mode').value==='pallet'?'block':'none';runCalc()}catch(e){lastResult=null;placed=[];for(const id of ['mPlan','mLoaded','mRemain','mWeight','mUtil'])$(id).textContent='—';for(const id of ['productStats','compareBody','legend'])$(id).textContent='';for(const id of ['topCanvas','sideCanvas','threeCanvas'])canvasSetup(id);$('status').className='notice bad';$('status').textContent=e.message}};
@@ -571,9 +571,9 @@ function optInputs(){
   return {id:'opt'+i,name,d,vol:l*w*h,upright,weight,min,max,orientations,color};
  });
  if(items.reduce((n,x)=>n+x.min,0)>OPT_LIMIT)throw Error('最低箱数合计超过此模式可绘制的 6,000 箱。');
- const checkWeight=c.payload!=null&&items.every(it=>it.max===0||it.weight!==null);
- if(checkWeight&&items.reduce((n,it)=>n+it.min*(it.weight??0),0)>c.payload+OPT_EPS)throw Error('各规格最低装入量的总重量已超过载重。');
- return {items,c,unit,name:key==='custom'?'自定义柜型':key,checkWeight};
+ const knownMinKg=items.reduce((n,it)=>n+it.min*(it.weight??0),0);
+ if(c.payload!=null&&knownMinKg>c.payload+OPT_EPS)throw Error('按最低箱数计算，已知重量已超过载重上限。请调整最低箱数或核对载重。');
+ return {items,c,unit,name:key==='custom'?'自定义柜型':key};
 }
 function optColor(h){
  const f=n=>{const k=(n+h/30)%12,v=.63-.25*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(v*255).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4);
@@ -582,24 +582,25 @@ async function startOpt(){
  clearOpt('正在比较多种装柜摆法…');
  const epoch=optEpoch;let ctx;
  try{ctx=optInputs()}catch(e){$('optStatus').className='notice bad';$('optStatus').textContent=e.message;return}
- const {items,c,checkWeight}=ctx;
+ const {items,c}=ctx;
  const trials=[[0,0,0,0],[1,0,0,0],[2,1,0,0],[0,2,0,0],[1,2,0,0],[2,0,0,0],[2,2,1,0],[0,1,1,0],[1,0,2,0],[0,0,0,1],[2,2,1,1],[1,1,2,1],[0,2,2,2],[1,0,1,2],[2,1,2,2]];
  let best=null,tried=0;
- const model=checkWeight?c:{...c,payload:null};
  for(const [cut,fit,req,fill] of trials){
   await new Promise(resolve=>setTimeout(resolve,0));if(epoch!==optEpoch)return;
-  const r=packMixedTrial(items,model,{cut,fit,req,fill});tried++;
+  const r=packMixedTrial(items,c,{cut,fit,req,fill});tried++;
   if(r&&(!best||r.placements.length>best.placements.length||(r.placements.length===best.placements.length&&r.volume>best.volume+OPT_EPS)))best=r;
   if(best&&(best.hitLimit||best.placements.length===items.reduce((n,x)=>n+x.max,0)))break;
  }
  if(!best){$('optStatus').className='notice warn';$('optStatus').textContent='尝试的排布未能同时满足各规格最低量。可降低最低量、允许旋转，或改选更大柜型；这不代表一定装不下。';return}
- optResult={...ctx,...best,tried};renderOpt();
+ const allLoadedWeightsKnown=items.every((item,i)=>!best.counts[i]||item.weight!==null);
+ optResult={...ctx,...best,tried,allLoadedWeightsKnown,checkWeight:c.payload!=null&&allLoadedWeightsKnown};renderOpt();
 }
 function renderOpt(){
  const r=optResult;
- const need=r.checkWeight?' · 已按输入值校验载重':' · 未校验载重';
+ const totalText=r.allLoadedWeightsKnown?'总毛重 '+fmt(r.kg)+' kg':'已知毛重至少 '+fmt(r.kg)+' kg';
+ const weightNote=r.checkWeight?'；按 '+fmt(r.c.payload)+' kg 上限校验':r.c.payload==null?'；未填载重上限，未校验载重':'；部分装入外箱未填毛重，总载重未验证（上限 '+fmt(r.c.payload)+' kg）';
  $('optStatus').className='notice'+(!r.checkWeight||r.hitLimit?' warn':'');
- $('optStatus').textContent=r.name+' · 同柜合计 '+fmt(r.placements.length)+' 箱 · 箱体体积占比 '+fmt(r.volume/(r.c.L*r.c.W*r.c.H)*100)+'%'+need+(r.checkWeight?'（'+fmt(r.kg)+' kg）':'')+'。'+(r.hitLimit?' 已达可绘制上限 6,000 箱，实际可能更多。':' 共比较 '+r.tried+' 种摆法。');
+ $('optStatus').textContent=r.name+' · 同柜合计 '+fmt(r.placements.length)+' 箱 · 箱体体积占比 '+fmt(r.volume/(r.c.L*r.c.W*r.c.H)*100)+'% · '+totalText+weightNote+'。'+(r.hitLimit?' 已达可绘制上限 6,000 箱，实际可能更多。':' 共比较 '+r.tried+' 种摆法。');
  $('optBody').innerHTML=r.items.map((it,i)=>'<tr><th scope="row"><span class="opt-swatch" style="background:'+it.color+'"></span>'+esc(it.name)+'</th><td>'+it.d.map(x=>fmt(r.unit==='inch'?x/2.54:x)).join(' × ')+' '+r.unit+'</td><td>'+it.min+'</td><td>'+(Number.isFinite(it.max)?it.max:'不限')+'</td><td><strong>'+fmt(r.counts[i])+' 箱</strong></td></tr>').join('');
  $('optResult').hidden=false;
  showOptView('Top');
@@ -627,13 +628,13 @@ $('optPlus').onclick=()=>optZoom(1.15);$('optMinus').onclick=()=>optZoom(1/1.15)
 $('optCsv').onclick=()=>{
  const r=optResult;if(!r)return;
  const rows=[['柜型','外箱','长 cm','宽 cm','高 cm','最低量','上限','装入箱数','单箱毛重 kg','是否校验总载重'],
- ...r.items.map((x,i)=>[r.name,x.name,...x.d,x.min,Number.isFinite(x.max)?x.max:'',r.counts[i],x.weight,r.checkWeight?'是':'否']),['合计','','','','','','',r.placements.length]];
+ ...r.items.map((x,i)=>[r.name,x.name,...x.d,x.min,Number.isFinite(x.max)?x.max:'',r.counts[i],x.weight,r.checkWeight?'是':'否']),['合计','','','','','','',r.placements.length],[],['已知毛重合计 kg',r.kg],['总毛重 kg',r.allLoadedWeightsKnown?r.kg:null],['载重上限 kg',r.c.payload??null],['载重校验',r.checkWeight?'已按上限校验':'未验证']];
  download('同柜混装方案.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv;charset=utf-8');
 };
 $('optJson').onclick=()=>{
  const r=optResult;if(!r)return;
  const data={mode:'mixed-loose-optimization',coordinateUnit:'cm',container:r.name,dimensionsCm:r.c,checkWeight:r.checkWeight,totalBoxes:r.placements.length,
-  cargoWeightKg:r.checkWeight?r.kg:null,searchLimitReached:r.hitLimit,products:r.items.map((x,i)=>({id:x.id,name:x.name,dimensionsCm:x.d,minimum:x.min,maximum:Number.isFinite(x.max)?x.max:null,loaded:r.counts[i],color:x.color})),placements:r.placements};
+  cargoWeightKg:r.allLoadedWeightsKnown?r.kg:null,knownCargoWeightKg:r.kg,searchLimitReached:r.hitLimit,products:r.items.map((x,i)=>({id:x.id,name:x.name,dimensionsCm:x.d,minimum:x.min,maximum:Number.isFinite(x.max)?x.max:null,loaded:r.counts[i],color:x.color})),placements:r.placements};
  download('同柜混装方案_含坐标.json',JSON.stringify(data,null,2),'application/json');
 };
 addCapacityRow();
